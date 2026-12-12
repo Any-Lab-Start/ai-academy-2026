@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://any-lab-start.github.io/ai-academy-2026/sitemap.xml

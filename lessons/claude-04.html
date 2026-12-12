@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="../js/guard.js"></script>
+  <script>
+    (function(){
+      var k="ai_academy_2026_owner_ignore",id="G-F55VHBE03M",ign=false;
+      try{ign=localStorage.getItem(k)==="1";}catch(e){}
+      if(ign){window["ga-disable-"+id]=true;return;}
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){window.dataLayer.push(arguments);};
+      window.gtag("js",new Date());
+      window.gtag("config",id,{anonymize_ip:true});
+      var s=document.createElement("script");s.async=true;
+      s.src="https://www.googletagmanager.com/gtag/js?id="+id;
+      document.head.appendChild(s);
+    })();
+  </script>
+  <title>【2026 免費教學】Dashboards&amp;MCP 怎麼用？互動戰情室儀表板 &amp; MCP 萬物串接・3 步驟上手＋繁中 Prompt 範本｜AI 實戰應用學院</title>
+  <meta name="description" content="不用買課免費學 Dashboards&amp;MCP！把上萬筆 Excel 變成主管驚豔的戰情室儀表板，並用 MCP 協議把 Claude 直接接上 Notion、Slack、資料庫與本機工具。 內含免費 vs 付費方案實測比較、3 步驟快速上手教學、真實職場案例與一鍵複製繁體中文 Prompt 範本。" />
+  <meta name="keywords" content="Dashboards&amp;MCP 教學, Dashboards&amp;MCP 免費, Dashboards&amp;MCP 怎麼用, Dashboards&amp;MCP 2026, 互動戰情室儀表板 &amp; MCP 萬物串接, Claude 教學, 免費 AI 工具教學, 繁體中文 Prompt 範本, 萬筆資料視覺化, MCP 跨工具串接, 企業實戰" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://any-lab-start.github.io/ai-academy-2026/lessons/claude-04.html" />
+  <meta property="og:site_name" content="AI 實戰應用學院" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://any-lab-start.github.io/ai-academy-2026/lessons/claude-04.html" />
+  <meta property="og:title" content="【2026 免費教學】Dashboards&amp;MCP 怎麼用？互動戰情室儀表板 &amp; MCP 萬物串接・3 步驟上手＋繁中 Prompt 範本｜AI 實戰應用學院" />
+  <meta property="og:description" content="不用買課免費學 Dashboards&amp;MCP！把上萬筆 Excel 變成主管驚豔的戰情室儀表板，並用 MCP 協議把 Claude 直接接上 Notion、Slack、資料庫與本機工具。 內含免費 vs 付費方案實測比較、3 步驟快速上手教學、真實職場案例與一鍵複製繁體中文 Prompt 範本。" />
+  <meta property="og:image" content="https://any-lab-start.github.io/ai-academy-2026/assets/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="【2026 免費教學】Dashboards&amp;MCP 怎麼用？互動戰情室儀表板 &amp; MCP 萬物串接・3 步驟上手＋繁中 Prompt 範本｜AI 實戰應用學院" />
+  <meta name="twitter:description" content="不用買課免費學 Dashboards&amp;MCP！把上萬筆 Excel 變成主管驚豔的戰情室儀表板，並用 MCP 協議把 Claude 直接接上 Notion、Slack、資料庫與本機工具。 內含免費 vs 付費方案實測比較、3 步驟快速上手教學、真實職場案例與一鍵複製繁體中文 Prompt 範本。" />
+  <meta name="twitter:image" content="https://any-lab-start.github.io/ai-academy-2026/assets/og-cover.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI 實戰應用學院","item":"https://any-lab-start.github.io/ai-academy-2026/"},{"@type":"ListItem","position":2,"name":"系列 03｜Claude & Claude Code","item":"https://any-lab-start.github.io/ai-academy-2026/#series-claude"},{"@type":"ListItem","position":3,"name":"互動戰情室儀表板 & MCP 萬物串接","item":"https://any-lab-start.github.io/ai-academy-2026/lessons/claude-04.html"}]},{"@type":"HowTo","name":"Dashboards&MCP 3 步驟實戰快速上手教學（2026 免費版）","description":"把上萬筆 Excel 變成主管驚豔的戰情室儀表板，並用 MCP 協議把 Claude 直接接上 Notion、Slack、資料庫與本機工具。","inLanguage":"zh-Hant","totalTime":"PT10M","step":[{"@type":"HowToStep","position":1,"name":"步驟 1","text":"下載 Claude 桌面版（Desktop App）或開啟 Claude Code，進入 Settings → Connectors / MCP 列表。"},{"@type":"HowToStep","position":2,"name":"步驟 2","text":"一鍵啟用常用連接器（如 Filesystem 本機檔案、Notion、Google Drive 或資料庫 MCP）。"},{"@type":"HowToStep","position":3,"name":"步驟 3","text":"丟入你的銷售 CSV / Excel 檔案，請 Claude 清洗異常值並產出可篩選月份與區域的互動戰情室 HTML！"}]}]}</script>
+  <link rel="icon" type="image/png" href="../assets/mascot-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root{--a1:#EA580C;--a2:#F97316;--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Noto Sans TC',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+    .topbar-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900}
+    .brand-mark-avatar{width:38px;height:38px;border-radius:50%;padding:2px;background:linear-gradient(135deg,#38bdf8,#34d399,#fbbf24);display:inline-flex;overflow:hidden;flex-shrink:0}
+    .brand-mark-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+    .top-cta{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:800;font-size:.86rem;text-decoration:none;white-space:nowrap}
+    .hero{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;padding:38px 0 42px}
+    .crumb{font-size:.84rem;opacity:.92;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .crumb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.2);font-size:.8rem;font-weight:800}
+    h1{margin:0 0 12px;font-size:clamp(1.55rem,3.4vw,2.2rem);line-height:1.3;font-weight:900}
+    .lead{margin:0 0 18px;font-size:1.02rem;opacity:.96}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+    .tag-pill{padding:4px 11px;border-radius:999px;background:rgba(15,23,42,.22);font-size:.8rem;font-weight:700}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn-main{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;background:#fff;color:#0f172a;font-weight:900;font-size:.96rem;text-decoration:none;box-shadow:0 10px 25px rgba(15,23,42,.18)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;background:rgba(15,23,42,.24);color:#fff;border:1px solid rgba(255,255,255,.4);font-weight:800;font-size:.92rem;text-decoration:none}
+    main{padding:28px 0 48px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:0 4px 18px rgba(15,23,42,.04)}
+    .card h2{margin:0 0 14px;font-size:1.22rem;font-weight:900;display:flex;align-items:center;gap:8px}
+    .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    .price-box{padding:16px;border-radius:14px;background:#f8fafc;border:1px solid var(--border)}
+    .price-box.free{background:#ecfdf5;border-color:#a7f3d0}
+    .price-box h3{margin:0 0 6px;font-size:.96rem}
+    .price-box p{margin:0;font-size:.92rem;color:var(--muted)}
+    .verdict{margin:14px 0 0;padding:12px 15px;border-radius:12px;background:#eff6ff;color:#1e3a8a;font-weight:700;font-size:.92rem}
+    .step-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+    .step-item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid var(--border)}
+    .step-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .btn-copy{padding:8px 16px;border-radius:999px;border:none;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:800;font-size:.86rem;cursor:pointer}
+    pre.prompt-box{margin:0;padding:16px;border-radius:14px;background:#0f172a;color:#f1f5f9;white-space:pre-wrap;word-break:break-word;font-size:.9rem;line-height:1.7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+    .cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .case-card{padding:16px;border-radius:14px;background:#f8fafc;border:1px solid var(--border)}
+    .case-role{display:inline-block;padding:3px 10px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-weight:800;font-size:.8rem;margin-bottom:8px}
+    .case-scenario,.case-result{font-size:.9rem;margin-bottom:6px;color:var(--muted)}
+    .video-title{margin:0 0 8px;font-weight:800;font-size:1rem}
+    .video-bonus{margin:0 0 14px;font-size:.9rem;color:var(--muted)}
+    .sib-row{display:flex;flex-wrap:wrap;gap:8px}
+    .sib-link{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700}
+    .sib-link.is-current{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+    .nav-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .nav-btn{padding:10px 16px;border-radius:12px;border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;font-weight:800;font-size:.9rem}
+    footer{border-top:1px solid var(--border);padding:26px 0 40px;font-size:.8rem;color:var(--muted);background:#fff}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="../">
+        <span class="brand-mark-avatar" aria-hidden="true">
+          <img src="../assets/mascot-avatar.png" alt="AI 實戰應用學院吉祥物" width="38" height="38" draggable="false" />
+        </span>
+        <span>AI 實戰應用學院</span>
+      </a>
+      <a class="top-cta" href="../?lesson=claude-04">🚀 開啟互動闖關版 →</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="麵包屑導覽">
+        <a href="../">首頁（26 堂免費 AI 懶人包）</a>
+        <span>›</span>
+        <span>系列 03｜Claude &amp; Claude Code</span>
+        <span>›</span>
+        <span>第 13 堂</span>
+      </nav>
+      <div class="badges">
+        <span class="badge">第 13 堂實戰上手包</span>
+        <span class="badge">繁中教學</span>
+        <span class="badge">完全免費・免註冊</span>
+      </div>
+      <h1>互動戰情室儀表板 &amp; MCP 萬物串接（2026 免費實戰教學）</h1>
+      <p class="lead">把上萬筆 Excel 變成主管驚豔的戰情室儀表板，並用 MCP 協議把 Claude 直接接上 Notion、Slack、資料庫與本機工具。</p>
+      <div class="tags"><span class="tag-pill">萬筆資料視覺化</span><span class="tag-pill">MCP 跨工具串接</span><span class="tag-pill">企業實戰</span></div>
+      <div class="cta-row">
+        <a class="btn-main" href="../?lesson=claude-04">🎬 立即看精選教學影片＋打勾領 +100 XP →</a>
+        <a class="btn-ghost" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">🔗 探索 MCP 官方協議 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>💰 Dashboards&amp;MCP 免費版 vs 付費版完整比較</h2>
+      <div class="price-grid">
+        <div class="price-box free">
+          <h3>🆓 免費方案能用什麼？</h3>
+          <p>MCP（Model Context Protocol）為開源免費標準，Claude 桌面版免費帳號即可掛載本機與多款官方連接器。</p>
+        </div>
+        <div class="price-box">
+          <h3>💎 付費方案差在哪？</h3>
+          <p>Claude Pro / Team 搭配遠端官方 Connectors（Notion/Linear/Google Drive/Slack 等）與高配額分析大型資料最順暢。</p>
+        </div>
+      </div>
+      <p class="verdict">💡 學院實戰建議：學會 MCP = 幫 AI 裝上雙手！不再當複製貼上工具人，讓 AI 直接讀寫你每天用的軟體。</p>
+    </section>
+
+    <section class="card">
+      <h2>⚡ 3 步驟快速上手 Dashboards&amp;MCP</h2>
+      <ol class="step-list">
+      <li class="step-item">
+        <span class="step-num">1</span>
+        <div class="step-text">下載 Claude 桌面版（Desktop App）或開啟 Claude Code，進入 Settings → Connectors / MCP 列表。</div>
+      </li>
+      <li class="step-item">
+        <span class="step-num">2</span>
+        <div class="step-text">一鍵啟用常用連接器（如 Filesystem 本機檔案、Notion、Google Drive 或資料庫 MCP）。</div>
+      </li>
+      <li class="step-item">
+        <span class="step-num">3</span>
+        <div class="step-text">丟入你的銷售 CSV / Excel 檔案，請 Claude 清洗異常值並產出可篩選月份與區域的互動戰情室 HTML！</div>
+      </li></ol>
+    </section>
+
+    <section class="card">
+      <div class="prompt-head">
+        <h2 style="margin:0">📋 萬用繁體中文 Prompt 範本（直接複製）</h2>
+        <button type="button" class="btn-copy" id="btn-copy-prompt">📋 一鍵複製 Prompt</button>
+      </div>
+      <pre class="prompt-box" id="prompt-text">請讀取這份銷售／營運資料檔（支援 CSV / Excel），幫我打造一個「高階主管互動戰情室儀表板（單一 HTML 檔）」：
+1. 頂部 4 張 KPI 摘要卡：總營收、成長率、最高貢獻品類、異常警示項
+2. 互動圖表區：月度趨勢折線圖、各通路／區域占比圖，支援下拉選單即時篩選
+3. 底部加入「AI 洞察建議」區塊，自動指出前 3 個最值得優化的數據異常
+風格要求：現代清爽數據視覺化，支援淺色列印與投影簡報展示。</pre>
+    </section>
+
+    <section class="card">
+      <h2>🎯 真實職場與創作應用案例</h2>
+      <div class="cases-grid">
+      <article class="case-card">
+        <div class="case-role">電商營運／數據分析師</div>
+        <div class="case-scenario"><strong>情境：</strong>每月初要花半天整理 16,000 筆訂單報表給老闆看</div>
+        <div class="case-result"><strong>實戰成果：</strong>丟給 Claude 5 分鐘產出可互動篩選的戰情室網頁，老闆現場點哪個區域就看哪個區域。</div>
+      </article>
+      <article class="case-card">
+        <div class="case-role">團隊專案負責人</div>
+        <div class="case-scenario"><strong>情境：</strong>資訊散落在 Slack、Notion、GitHub 與本機資料夾</div>
+        <div class="case-result"><strong>實戰成果：</strong>透過 MCP 串接後直接問「這週客戶回報的 Bug 在 Notion 和 GitHub 處理進度如何？」，一次跨平台彙整。</div>
+      </article></div>
+    </section>
+
+    <section class="card">
+      <h2>🎬 精選實戰教學影片導覽</h2>
+      <p class="video-title">▶ 16,000 筆 Excel 資料變戰情室！Claude Code 自動生成互動式儀表板</p>
+      <p class="video-bonus">🎁 加碼進階影片：加碼片：MCP 伺服器自帶操作手冊！Skills over MCP 實作教學</p>
+      <div class="cta-row">
+        <a class="top-cta" style="padding:12px 20px;font-size:.94rem" href="../?lesson=claude-04">🎮 前往學院主頁播放影片、存筆記與闖關領 XP →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>🧭 同系列免費教學（系列 03｜Claude &amp; Claude Code）</h2>
+      <div class="sib-row"><a class="sib-link" href="./claude-01.html">#10 Artifacts</a><a class="sib-link" href="./claude-02.html">#11 Projects</a><a class="sib-link" href="./claude-03.html">#12 Claude Code</a><a class="sib-link is-current" href="./claude-04.html">#13 Dashboards&amp;MCP</a></div>
+      <div class="nav-row">
+        <a class="nav-btn" href="./claude-03.html">← 上一堂：Claude Code</a>
+        <a class="nav-btn" href="./cursor-01.html">下一堂：Cursor 入門 →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p style="margin:0 0 8px"><strong>🛡️ © 2026 Any-Lab-Start｜AI 實戰應用學院 All Rights Reserved（保留所有權利）</strong></p>
+      <p style="margin:0">本網站之介面設計、互動闖關系統、學習整理內容與原創吉祥物角色圖像（小女生 Logo／頭像／封面圖）均未開放授權，禁止未經書面同意重製、搬運架站或 iframe 嵌入。第三方 YouTube 教學影片著作權均歸原創頻道所有。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var btn=document.getElementById("btn-copy-prompt");
+      var pre=document.getElementById("prompt-text");
+      if(!btn||!pre)return;
+      btn.addEventListener("click",function(){
+        var txt=pre.textContent||"";
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(txt).then(function(){
+            btn.textContent="✅ 已複製 Prompt！";
+            setTimeout(function(){btn.textContent="📋 一鍵複製 Prompt";},2000);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
