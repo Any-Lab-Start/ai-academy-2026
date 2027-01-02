@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script src="./js/guard.js"></script>
+  
+  <script>
+    (function () {
+      var OWNER_KEY = "ai_academy_2026_owner_ignore";
+      var GA_ID = "G-F55VHBE03M";
+      var params = new URLSearchParams(window.location.search);
+      var ownerParam = params.get("owner");
+      var ownerAction = null;
+
+      try {
+        if (ownerParam === "1" || ownerParam === "me" || ownerParam === "true") {
+          localStorage.setItem(OWNER_KEY, "1");
+          ownerAction = "enabled";
+        } else if (ownerParam === "0" || ownerParam === "off" || ownerParam === "false") {
+          localStorage.removeItem(OWNER_KEY);
+          ownerAction = "disabled";
+        }
+      } catch (e) {}
+
+      if (ownerParam !== null && window.history && window.history.replaceState) {
+        params.delete("owner");
+        var cleanSearch = params.toString();
+        var cleanUrl =
+          window.location.pathname +
+          (cleanSearch ? "?" + cleanSearch : "") +
+          window.location.hash;
+        window.history.replaceState(null, "", cleanUrl);
+      }
+
+      var isOwner = false;
+      try {
+        isOwner = localStorage.getItem(OWNER_KEY) === "1";
+      } catch (e) {}
+
+      window.__AI_ACADEMY_OWNER_IGNORE__ = isOwner;
+      window.__AI_ACADEMY_OWNER_ACTION__ = ownerAction;
+
+      if (isOwner) {
+        window["ga-disable-" + GA_ID] = true;
+        window.gtag = function () {};
+        return;
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", GA_ID, { anonymize_ip: true });
+
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+      document.head.appendChild(s);
+    })();
+  </script>
+  <title>【2026 免費 AI 工具懶人包】不用買課！26 堂 AI 教學＋繁中 Prompt 範本免費學｜AI 實戰應用學院</title>
+  <meta name="description" content="別再花錢買幾千塊的 AI 基礎課！完全免費、免註冊、無廣告：精選 2026 最強 26 款 AI 工具實戰教學（Gemini、NotebookLM、ChatGPT、Sora 2、Claude Code、MCP、Cursor Vibe Coding、Grok、Gamma 簡報、Perplexity、Notion AI），附免費 vs 付費比較、3 步驟上手與一鍵複製繁中 Prompt 範本，每天 08:00 自動更新中文教學片！" />
+  <meta name="keywords" content="2026 AI 工具推薦, 免費 AI 工具懶人包, AI 工具教學, 免費 AI 課程, AI 學習網站, Gemini 教學, NotebookLM 教學, Google AI Studio, Google Antigravity, Veo 3 教學, ChatGPT 教學, Deep Research, Sora 2 教學, Claude Code 教學, MCP 教學, Cursor Vibe Coding 教學, Lovable 2.0, Microsoft 365 Copilot, Grok Imagine 教學, Grok Bot, Perplexity 教學, Gamma AI 簡報教學, Notion AI 代理, Genspark, 繁體中文 Prompt 範本" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://any-lab-start.github.io/ai-academy-2026/" />
+  <meta property="og:site_name" content="AI 實戰應用學院" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:url" content="https://any-lab-start.github.io/ai-academy-2026/" />
+  <meta property="og:title" content="【2026 免費 AI 工具懶人包】不用買課！26 堂 AI 實戰教學＋繁中 Prompt 免費學" />
+  <meta property="og:description" content="0 枯燥理論、免註冊免費學！涵蓋 Gemini、NotebookLM、ChatGPT、Claude Code、Cursor、Grok、Gamma 簡報，附免費 vs 付費比較與一鍵複製繁中 Prompt，每天 08:00 自動更新新片。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://any-lab-start.github.io/ai-academy-2026/assets/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AI 實戰應用學院 — 2026 免費 AI 工具懶人包 26 堂純工具實戰上手包" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="【2026 免費 AI 工具懶人包】不用買課！26 堂 AI 實戰教學＋繁中 Prompt 免費學" />
+  <meta name="twitter:description" content="涵蓋 Google AI、ChatGPT、Claude Code、Cursor、Grok 與辦公簡報神器，附免費 vs 付費比較、繁中 Prompt、闖關地圖與每日 08:00 自動更新教學影片。" />
+  <meta name="twitter:image" content="https://any-lab-start.github.io/ai-academy-2026/assets/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://any-lab-start.github.io/ai-academy-2026/#website",
+        "name": "AI 實戰應用學院",
+        "alternateName": ["AI 工具教學", "免費 AI 實戰課程", "AI Academy"],
+        "url": "https://any-lab-start.github.io/ai-academy-2026/",
+        "image": "https://any-lab-start.github.io/ai-academy-2026/assets/og-cover.png",
+        "inLanguage": "zh-Hant-TW",
+        "description": "純工具實戰、0 枯燥理論的免費 AI 實戰學習學院，收錄 6 大 AI 陣營共 26 堂上手包、情境速查表與每天台北時間 08:00 自動更新之最新 YouTube 實戰教學影片。"
+      },
+      {
+        "@type": "Course",
+        "@id": "https://any-lab-start.github.io/ai-academy-2026/#course",
+        "name": "AI 實戰應用學院：6 大陣營 26 堂純工具實戰課程",
+        "description": "從零基礎到 AI 全能實戰應用：完整涵蓋 Google AI 全家桶、OpenAI ChatGPT 與 Sora 2、Claude 與 Claude Code / MCP、Cursor Vibe Coding 與 Office Copilot / Lovable 2.0、xAI Grok 與 Grok Bot、以及 Perplexity / Gamma / Notion AI / Genspark 辦公簡報神器。",
+        "url": "https://any-lab-start.github.io/ai-academy-2026/",
+        "image": "https://any-lab-start.github.io/ai-academy-2026/assets/og-cover.png",
+        "inLanguage": "zh-Hant",
+        "isAccessibleForFree": true,
+        "educationalLevel": "Beginner to Intermediate",
+        "provider": {
+          "@type": "Organization",
+          "name": "Any-Lab-Start｜AI 實戰應用學院",
+          "url": "https://any-lab-start.github.io/ai-academy-2026/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "category": "Free",
+          "price": 0,
+          "priceCurrency": "TWD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://any-lab-start.github.io/ai-academy-2026/"
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "online",
+          "courseWorkload": "PT8H"
+        },
+        "syllabusSections": [
+          { "@type": "Syllabus", "name": "系列 01｜Google AI 全家桶（Gemini + Workspace、NotebookLM、Google AI Studio、Google Antigravity、Google Flow / Veo）" },
+          { "@type": "Syllabus", "name": "系列 02｜OpenAI / ChatGPT（ChatGPT 全能技巧、Deep Research、Canvas + GPTs、Sora 2 影片）" },
+          { "@type": "Syllabus", "name": "系列 03｜Claude & Claude Code（Claude Artifacts、Projects 知識庫、Claude Code + Skills、Dashboards & MCP）" },
+          { "@type": "Syllabus", "name": "系列 04｜Cursor & Copilot 做網頁/辦公（Cursor 零基礎入門、Cursor Vibe Coding 發布上線、GitHub Copilot App、Microsoft 365 Copilot、Lovable 2.0）" },
+          { "@type": "Syllabus", "name": "系列 05｜xAI / Grok & Grok Bot（Grok 免費全能玩法、Grok Bot 多智能體、Grok Imagine 影片、動畫與說話頭像）" },
+          { "@type": "Syllabus", "name": "系列 06｜辦公簡報神器（Perplexity、Gamma AI 簡報、Notion AI 代理、Genspark）" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://any-lab-start.github.io/ai-academy-2026/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "AI 實戰應用學院需要付費或註冊帳號嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "完全免費且免註冊、免留 Email！打開網頁即可免費觀看 26 堂精選實戰教學影片、一鍵複製繁體中文 Prompt 範本、使用闖關進度表與個人筆記功能，所有紀錄都安全儲存在你的瀏覽器本機並支援 JSON 備份還原。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "不會寫程式也能學 Cursor、Claude Code 或 Lovable 2.0 嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "可以！本學院專為零理論、純工具實戰設計，系列 03 與系列 04 從零基礎安裝、自然語言 Vibe Coding 做網頁到免費部署上線都有 3 步驟上手包與繁體中文範本指令可直接照做。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "做簡報、讀大量 PDF、做 AI 影片分別推薦開哪一款 AI 工具？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "做簡報首推 Gamma AI 與 Genspark；讀大量 PDF 與錄音檔首推免費零幻覺的 NotebookLM；生成電影級音效影片首推 Google Flow (Veo 3) 與 Sora 2；免費快速做動畫與中文說話頭像首推 Grok Imagine。網站內附完整的 12 大情境速查表可一鍵對照。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "網站上的 AI 教學影片會持續更新嗎？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "會！除了固定的 26 堂核心主線課程外，網站串接 GitHub Actions 每天台北時間 08:00 自動抓取中文與官方 AI 頻道最新非 Shorts 教學影片，搭配 NEW 標籤、收藏夾與連續學習天數火焰讓你隨時追上最新 AI 工具。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/mascot-avatar.png" />
+  <link rel="apple-touch-icon" href="./assets/mascot-avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-logo" aria-label="AI 實戰應用學院首頁">
+        <span class="brand-mark brand-mark-avatar" aria-hidden="true">
+          <img src="./assets/mascot-avatar.png" alt="AI 實戰應用學院吉祥物" width="38" height="38" draggable="false" />
+        </span>
+        <span class="brand-text">
+          <strong>AI 實戰應用學院</strong>
+          <small>6 大陣營 · 26 堂純工具上手包</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#progress-hub" class="nav-link">成就總部</a>
+        <a href="#curriculum" class="nav-link">實戰路線</a>
+        <a href="#cheat-sheet" class="nav-link">情境速查</a>
+        <a href="#daily-feed" class="nav-link">每日新片</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <a href="#progress-hub" class="streak-pill" id="nav-streak-pill" title="連續學習天數 Streak">
+          <span class="streak-flame" aria-hidden="true">🔥</span>
+          <strong id="nav-streak-val">0</strong><span class="streak-unit"> 天</span>
+        </a>
+        <a href="#progress-hub" class="xp-pill" id="nav-xp-pill" title="查看我的等級與徽章">
+          <span id="nav-level-emoji">🌱</span>
+          <span id="nav-level-text">Lv.1</span>
+          <span class="xp-sep">·</span>
+          <strong id="nav-xp-val">0 XP</strong>
+        </a>
+        <button type="button" class="icon-btn" id="btn-export-quick" title="匯出學習進度與筆記 JSON" aria-label="匯出學習進度與筆記">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <div class="cloud-sync-wrap" id="cloud-sync-wrap" hidden>
+          <button type="button" class="cloud-sync-btn" id="btn-cloud-signin" title="登入 Google 帳號跨裝置自動同步進度與筆記">
+            <span class="cloud-icon" aria-hidden="true">☁️</span>
+            <span class="cloud-btn-label">Google 同步</span>
+          </button>
+          <button type="button" class="cloud-user-btn" id="btn-cloud-user" aria-haspopup="true" aria-expanded="false" hidden>
+            <img id="cloud-user-avatar" class="cloud-user-avatar" src="" alt="" width="24" height="24" referrerpolicy="no-referrer" />
+            <span class="cloud-sync-dot is-synced" id="cloud-sync-dot" aria-hidden="true"></span>
+            <span class="cloud-user-status" id="cloud-user-status">已同步</span>
+          </button>
+          <div class="cloud-popover" id="cloud-popover" role="menu" hidden>
+            <div class="cloud-pop-header">
+              <strong id="cloud-pop-name">AI 學員</strong>
+              <small id="cloud-pop-email"></small>
+              <span class="cloud-pop-meta" id="cloud-pop-meta">☁️ 雲端同步已啟用</span>
+            </div>
+            <div class="cloud-pop-actions">
+              <button type="button" class="cloud-pop-btn" id="btn-cloud-sync-now" role="menuitem">🔄 立即同步至雲端</button>
+              <button type="button" class="cloud-pop-btn cloud-pop-btn-danger" id="btn-cloud-signout" role="menuitem">🚪 登出並清除本機暫存</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn theme-btn" id="btn-theme-toggle" title="切換淺色／深色模式" aria-label="切換淺色或深色模式">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  
+  <section class="hero" aria-label="學院歡迎橫幅">
+    <canvas id="hero-starfield" class="hero-starfield" aria-hidden="true"></canvas>
+    <div class="hero-aurora hero-aurora-1" aria-hidden="true"></div>
+    <div class="hero-aurora hero-aurora-2" aria-hidden="true"></div>
+    <div class="hero-aurora hero-aurora-3" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-kicker">
+          <span class="kicker-chip">持續更新實戰版</span>
+          <span class="kicker-meta">純工具操作 · 0 枯燥理論 · 每天 08:00 自動更新新片</span>
+        </div>
+        <h1 class="hero-title">
+          AI 實戰應用學院
+          <span class="hero-title-sub">一個系列接一個系列，26 堂上手包練成 AI 全能高手</span>
+        </h1>
+        <p class="hero-desc">
+          不講艱深數學、不塞空洞名詞。每堂課點開就有 <strong>最新真實中文實戰影片</strong>、<strong>免費 vs 付費攻略</strong>、<strong>3 步驟快速上手</strong> 與 <strong>一鍵複製萬用繁中 Prompt</strong>，打勾放煙火升級蒐集 6 大品牌制霸徽章！
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-primary-hero" id="btn-hero-start">
+            <span>🚀 從下一關開始學習</span>
+          </button>
+          <a href="#cheat-sheet" class="btn-glass-hero">
+            <span>🧭 什麼情境開哪家 AI？</span>
+          </a>
+          <button type="button" class="btn-glass-hero btn-share-hero" data-open-share-card>
+            <span>📤 分享戰績卡</span>
+          </button>
+        </div>
+      </div>
+
+      
+      <aside class="hero-snapshot" aria-label="即時學習進度摘要">
+        <div class="hero-ring-wrap">
+          <svg viewBox="0 0 140 140" class="ring-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hero-ring-grad" x1="0" y1="0" x2="140" y2="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="50%" stop-color="#34D399"/>
+                <stop offset="100%" stop-color="#FBBF24"/>
+              </linearGradient>
+            </defs>
+            <circle cx="70" cy="70" r="56" class="ring-track"/>
+            <circle cx="70" cy="70" r="56" class="ring-fill" id="hero-ring-circle" stroke="url(#hero-ring-grad)" stroke-dasharray="351.86" stroke-dashoffset="351.86"/>
+          </svg>
+          <div class="ring-center">
+            <strong id="hero-pct">0%</strong>
+            <span id="hero-count">0 / 26 堂</span>
+          </div>
+        </div>
+        <div class="hero-snapshot-info">
+          <div class="hero-level-line">
+            <span id="hero-level-badge">🌱 Lv.1 AI 新手探險家</span>
+          </div>
+          <div class="hero-xp-track">
+            <div class="hero-xp-bar" id="hero-xp-bar" style="width: 0%"></div>
+          </div>
+          <div class="hero-streak-strip" id="hero-streak-strip">🔥 連續學習 <strong>0 天</strong> · 今日待打卡</div>
+          <p class="hero-next-hint" id="hero-next-hint">下一關：#01 Gemini + Workspace 全家桶實戰</p>
+          <button type="button" class="btn-hero-next-lesson" id="btn-open-next-lesson">
+            ▶ 立刻打開本關上手包
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    
+    <div class="container">
+      <div class="series-jump-bar" id="series-jump-bar" aria-label="六大系列快速切換"></div>
+    </div>
+  </section>
+
+  <main>
+    
+    <section id="progress-hub" class="section progress-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">GAMIFIED PROGRESS</span>
+            <h2 class="section-title">我的 AI 實戰成就總部</h2>
+            <p class="section-sub">主線每堂 <strong>+100 XP</strong>、全制霸再領 <strong>+250 XP</strong>；每日新片打勾再賺 <strong>+20 XP</strong> 並延續 <strong>🔥 連續學習天數</strong>（不拖累主線進度圓環）！</p>
+          </div>
+          <div class="backup-actions">
+            <button type="button" class="btn-cloud-hub" id="btn-cloud-hub" hidden>
+              ☁️ 開啟 Google 跨裝置雲端同步
+            </button>
+            <button type="button" class="btn-share-accent" data-open-share-card>
+              📤 一鍵分享我的戰績卡
+            </button>
+            <button type="button" class="btn-soft" id="btn-export-json">
+              💾 匯出進度與筆記 (JSON)
+            </button>
+            <label class="btn-soft btn-file-label" for="input-import-json">
+              📂 還原備份 (JSON)
+              <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+            </label>
+          </div>
+        </div>
+
+        
+        <div class="hub-top-grid">
+          <div class="hub-card hub-progress-card">
+            <div class="hub-card-head">
+              <h3>總進度圓環 &amp; 雙軌連勝</h3>
+              <div class="hub-head-chips">
+                <span class="pill-streak" id="hub-streak-chip" title="連續學習天數">🔥 0 天連勝</span>
+                <span class="pill-live" id="hub-xp-chip">0 XP</span>
+              </div>
+            </div>
+            <div class="hub-ring-row">
+              <div class="hub-ring-wrap">
+                <svg viewBox="0 0 160 160" class="ring-svg" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hub-ring-grad" x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2563EB"/>
+                      <stop offset="35%" stop-color="#10B981"/>
+                      <stop offset="70%" stop-color="#F97316"/>
+                      <stop offset="100%" stop-color="#EC4899"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="80" cy="80" r="64" class="ring-track-light"/>
+                  <circle cx="80" cy="80" r="64" class="ring-fill" id="hub-ring-circle" stroke="url(#hub-ring-grad)" stroke-dasharray="402.12" stroke-dashoffset="402.12"/>
+                </svg>
+                <div class="ring-center ring-center-dark">
+                  <strong id="hub-pct">0%</strong>
+                  <span id="hub-count">0 / 26 堂</span>
+                </div>
+              </div>
+              <div class="hub-level-details">
+                <div class="level-title-row">
+                  <span class="level-emoji" id="hub-level-emoji">🌱</span>
+                  <div>
+                    <div class="level-code" id="hub-level-code">LEVEL 1</div>
+                    <strong class="level-name" id="hub-level-name">AI 新手探險家</strong>
+                  </div>
+                </div>
+                <div class="xp-bar-wrap">
+                  <div class="xp-bar-fill" id="hub-xp-bar" style="width: 0%"></div>
+                </div>
+                <p class="xp-next-text" id="hub-xp-next">距離 Lv.2「工具實戰學徒」還差 400 XP</p>
+                <div class="streak-week-wrap">
+                  <div class="streak-week-label">
+                    <span>近 7 天打卡火苗</span>
+                    <strong id="hub-streak-best">最高連勝 0 天</strong>
+                  </div>
+                  <div class="streak-week-dots" id="streak-week-dots" aria-label="近 7 天學習打卡紀錄"></div>
+                </div>
+                <div class="mini-stat-strip mini-stat-4">
+                  <div class="mini-stat">
+                    <strong id="stat-badges">0 / 6</strong>
+                    <span>制霸徽章</span>
+                  </div>
+                  <div class="mini-stat">
+                    <strong id="stat-daily-watched">0 支</strong>
+                    <span>已看新片</span>
+                  </div>
+                  <div class="mini-stat">
+                    <strong id="stat-bookmarks">0 支</strong>
+                    <span>新片收藏</span>
+                  </div>
+                  <div class="mini-stat">
+                    <strong id="stat-notes">0 篇</strong>
+                    <span>實戰筆記</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hub-card hub-radar-card">
+            <div class="hub-card-head">
+              <h3>6 軸彩色 AI 實戰雷達圖</h3>
+              <span class="hub-card-hint">即時反映六大陣營熟練度</span>
+            </div>
+            <div id="radar-chart-mount" class="radar-mount"></div>
+          </div>
+        </div>
+
+        
+        <div class="hub-card hub-badges-card">
+          <div class="hub-card-head">
+            <h3>🏆 6 大品牌制霸徽章收藏櫃</h3>
+            <span class="hub-card-hint">完成該系列全部課程即點亮金色光環＋額外 +250 XP</span>
+          </div>
+          <div class="badges-grid" id="badges-grid"></div>
+        </div>
+
+        
+        <div class="hub-card hub-map-card">
+          <div class="hub-card-head">
+            <h3>🗺️ 26 格彩色闖關地圖</h3>
+            <span class="hub-card-hint">點擊任意關卡直接開啟該課「實戰上手包」</span>
+          </div>
+          <div class="quest-map-grid" id="quest-map-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="curriculum" class="section curriculum-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">STEP-BY-STEP TRACKS</span>
+            <h2 class="section-title">6 大陣營接力實戰路線</h2>
+            <p class="section-sub">依序從系列 01 學到系列 06，每張 16:9 彩色封面卡都能直接播放實戰教學、打勾領 XP 與記錄筆記。</p>
+          </div>
+          <div class="curriculum-filter-bar" id="curriculum-filter-bar" role="tablist" aria-label="篩選學習系列">
+            <button type="button" class="filter-chip is-active" data-filter="all">全部 6 系列 (26 堂)</button>
+            <button type="button" class="filter-chip" data-filter="todo">只看未完成</button>
+            <button type="button" class="filter-chip" data-filter="done">已學完</button>
+          </div>
+        </div>
+
+        <div id="series-container" class="series-stack"></div>
+      </div>
+    </section>
+
+    
+    <section id="cheat-sheet" class="section cheatsheet-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">INSTANT DECISION MATRIX</span>
+            <h2 class="section-title">🧭「什麼情境開哪家 AI？」速查表</h2>
+            <p class="section-sub">遇到工作或創作難題別再選擇困難！對照情境一秒鎖定首選工具，點擊工具膠囊直達上手包。</p>
+          </div>
+          <div class="cheat-filters" id="cheat-filters" role="tablist" aria-label="情境分類篩選">
+            <button type="button" class="filter-chip is-active" data-cat="all">全部情境</button>
+            <button type="button" class="filter-chip" data-cat="office">職場辦公</button>
+            <button type="button" class="filter-chip" data-cat="coding">做網頁/App</button>
+            <button type="button" class="filter-chip" data-cat="research">研究學習</button>
+            <button type="button" class="filter-chip" data-cat="media">內容影音</button>
+          </div>
+        </div>
+        <div id="cheat-sheet-grid" class="cheat-grid"></div>
+      </div>
+    </section>
+
+    
+    <section id="daily-feed" class="section daily-section">
+      <div class="container">
+        <div class="section-head daily-section-head">
+          <div>
+            <div class="daily-status-line">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="section-eyebrow">AUTO-SYNC DAILY 08:00 TAIPEI · +20 XP / 支</span>
+            </div>
+            <h2 class="section-title">📺 每日最新 AI 實戰影片快報</h2>
+            <p class="section-sub" id="daily-meta-text">正在從 <code>daily_videos.json</code> 載入最新中文與官方 AI 教學影片…</p>
+          </div>
+          <div class="daily-head-actions">
+            <button type="button" class="btn-soft btn-mark-read" id="btn-mark-all-read" hidden>
+              ✓ 將今日 NEW 標記已讀
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="daily-toolbar">
+          <div class="daily-view-tabs" id="daily-view-tabs" role="tablist" aria-label="每日新片檢視模式">
+            <button type="button" class="view-tab is-active" data-view="all">
+              📺 全部最新 <span class="tab-count" id="daily-count-all">0</span>
+            </button>
+            <button type="button" class="view-tab view-tab-new" data-view="new">
+              🆕 今日新片 <span class="tab-count" id="daily-count-new">0</span>
+            </button>
+            <button type="button" class="view-tab view-tab-star" data-view="bookmarks">
+              ⭐ 我的收藏夾 <span class="tab-count" id="daily-count-bookmarks">0</span>
+            </button>
+            <button type="button" class="view-tab view-tab-done" data-view="watched">
+              ✓ 已看完 <span class="tab-count" id="daily-count-watched">0</span>
+            </button>
+          </div>
+
+          <div class="daily-filters" id="daily-filters" role="tablist" aria-label="每日新片品牌篩選">
+            <button type="button" class="filter-chip is-active" data-cat="all">全部品牌</button>
+            <button type="button" class="filter-chip" data-cat="google">Google AI</button>
+            <button type="button" class="filter-chip" data-cat="openai">OpenAI</button>
+            <button type="button" class="filter-chip" data-cat="claude">Claude</button>
+            <button type="button" class="filter-chip" data-cat="cursor-copilot">Cursor &amp; Copilot</button>
+            <button type="button" class="filter-chip" data-cat="grok">xAI / Grok</button>
+            <button type="button" class="filter-chip" data-cat="productivity">辦公簡報</button>
+          </div>
+        </div>
+
+        <div id="daily-videos-grid" class="daily-grid"></div>
+        <div id="daily-more-wrap" class="daily-more-wrap" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>AI 實戰應用學院</strong>
+          <p>純工具實戰 · 0 枯燥理論 · 由 GitHub Actions 每天台北時間 08:00 自動抓取最新 YouTube 教學並更新。</p>
+          <div class="footer-analytics">
+            <a
+              id="visitor-counter-link"
+              href="https://hits.sh/any-lab-start.github.io/ai-academy-2026/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="visitor-counter-link"
+              title="點擊查看免費的每日／每月訪客趨勢儀表板"
+            >
+              <span class="visitor-label">👀 訪客統計（今日 / 累計）</span>
+              <img
+                id="visitor-badge-img"
+                class="visitor-badge-img"
+                alt="今日與累計訪客數"
+                data-src="https://hits.sh/any-lab-start.github.io/ai-academy-2026.svg?view=today-total&style=flat-square&label=TODAY%20%2F%20TOTAL&color=10b981&labelColor=0f172a"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+              <span class="visitor-dash-hint">看每日趨勢 ↗</span>
+            </a>
+            <div id="owner-stealth-bar" class="owner-stealth-bar" hidden>
+              <span>🕶️ 站長隱身模式已開啟（本裝置不計入 GA4 與訪客數）</span>
+              <button type="button" id="btn-owner-reset" class="btn-owner-reset">取消隱身</button>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="https://hits.sh/any-lab-start.github.io/ai-academy-2026/" target="_blank" rel="noopener noreferrer">📊 流量趨勢報表 ↗</a>
+          <a href="https://github.com/Any-Lab-Start/ai-academy-2026/issues/new?title=%E5%BD%B1%E7%89%87%E6%94%B6%E9%8C%84%E7%A7%BB%E9%99%A4%E9%80%9A%E7%9F%A5" target="_blank" rel="noopener noreferrer">📩 創作者下架通知 ↗</a>
+          <a href="#top">回到頂部 ↑</a>
+        </div>
+      </div>
+
+      <nav class="footer-seo-directory" aria-label="26 堂 AI 工具免費實戰攻略直達索引">
+        <p class="footer-seo-title">📚 26 堂 AI 工具免費教學攻略直達（點選看完整 3 步驟＋免費版比較＋繁中 Prompt）</p>
+        <div class="footer-seo-links">
+          <a href="./lessons/google-01.html">#01 Gemini 免費教學</a>
+          <a href="./lessons/google-02.html">#02 NotebookLM 免費教學</a>
+          <a href="./lessons/google-03.html">#03 AI Studio 免費教學</a>
+          <a href="./lessons/google-04.html">#04 Antigravity 免費教學</a>
+          <a href="./lessons/google-05.html">#05 Flow / Veo 免費教學</a>
+          <a href="./lessons/openai-01.html">#06 ChatGPT 免費教學</a>
+          <a href="./lessons/openai-02.html">#07 Deep Research 免費教學</a>
+          <a href="./lessons/openai-03.html">#08 Canvas+GPTs 免費教學</a>
+          <a href="./lessons/openai-04.html">#09 Sora 2 免費教學</a>
+          <a href="./lessons/claude-01.html">#10 Artifacts 免費教學</a>
+          <a href="./lessons/claude-02.html">#11 Projects 免費教學</a>
+          <a href="./lessons/claude-03.html">#12 Claude Code 免費教學</a>
+          <a href="./lessons/claude-04.html">#13 Dashboards&amp;MCP 免費教學</a>
+          <a href="./lessons/cursor-01.html">#14 Cursor 入門 免費教學</a>
+          <a href="./lessons/cursor-02.html">#15 Vibe Coding 免費教學</a>
+          <a href="./lessons/cursor-03.html">#16 GH Copilot 免費教學</a>
+          <a href="./lessons/cursor-04.html">#17 M365 Copilot 免費教學</a>
+          <a href="./lessons/cursor-05.html">#18 Lovable 2.0 免費教學</a>
+          <a href="./lessons/grok-01.html">#19 Grok 免費玩法 免費教學</a>
+          <a href="./lessons/grok-02.html">#20 Grok Bot 免費教學</a>
+          <a href="./lessons/grok-03.html">#21 Grok Imagine 免費教學</a>
+          <a href="./lessons/grok-04.html">#22 動畫&amp;頭像 免費教學</a>
+          <a href="./lessons/prod-01.html">#23 Perplexity 免費教學</a>
+          <a href="./lessons/prod-02.html">#24 Gamma AI 免費教學</a>
+          <a href="./lessons/prod-03.html">#25 Notion AI 免費教學</a>
+          <a href="./lessons/prod-04.html">#26 Genspark 免費教學</a>
+        </div>
+      </nav>
+
+      <div class="footer-legal-box" role="note" aria-label="版權所有與免責聲明">
+        <p class="footer-legal-title">🛡️ © 2026 Any-Lab-Start｜AI 實戰應用學院 All Rights Reserved（保留所有權利）</p>
+        <p class="footer-legal-text footer-copyright-text">
+          本網站之介面設計、遊戲化互動系統、課程筆記整理與原創吉祥物角色圖像（小女生 Logo／頭像／封面圖）均保留所有權利，未經書面授權禁止重製、搬運架站、iframe 嵌入、改作或作為任何商業用途。
+        </p>
+        <p class="footer-legal-title">📜 免費學習導覽與第三方影片免責聲明</p>
+        <p class="footer-legal-text">
+          本網站為免費公開之 AI 工具學習路線與實戰筆記整理，僅透過 YouTube 官方標準嵌入播放器與外部超連結導引至原創公開教學影片，本站不下載、不重製、亦不儲存任何第三方影片檔案。所有影片之著作權、觀看次數與廣告收益均 100% 歸屬原創頻道與官方所有；若任一創作者或權利人不希望影片被收錄或嵌入，歡迎透過
+          <a href="https://github.com/Any-Lab-Start/ai-academy-2026/issues/new?title=%E5%BD%B1%E7%89%87%E6%94%B6%E9%8C%84%E7%A7%BB%E9%99%A4%E9%80%9A%E7%9F%A5" target="_blank" rel="noopener noreferrer" class="footer-legal-link">GitHub 創作者下架通知</a>
+          告知，站長確認後將立即移除。站內工具名稱、商標均屬各官方公司所有，免費／付費方案細節請以各官網最新公告為準。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  
+  <div id="lesson-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-lesson-title" hidden>
+    <div class="modal-sheet" role="document">
+      <div class="modal-header" id="modal-header-bar">
+        <div class="modal-header-top">
+          <div class="modal-badges-row">
+            <span class="modal-num-pill" id="modal-num-pill">#01</span>
+            <span class="modal-series-pill" id="modal-series-pill">系列 01｜Google AI 全家桶</span>
+            <span class="modal-lang-pill" id="modal-lang-pill">繁中教學</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-modal-close" aria-label="關閉上手包">✕</button>
+        </div>
+        <h2 class="modal-title" id="modal-lesson-title">課程標題</h2>
+        <p class="modal-summary" id="modal-lesson-summary"></p>
+        <div class="modal-header-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-official" id="modal-official-link">
+            🔗 前往官方工具 ↗
+          </a>
+          <button type="button" class="btn-modal-complete" id="btn-modal-complete">
+            ✓ 標記本課完成 (+100 XP)
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modal-body-scroll">
+        
+        <section class="pack-block">
+          <div class="pack-block-head">
+            <h3>🎬 精選實戰教學影片</h3>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="yt-external-link" id="modal-yt-direct">在 YouTube 開啟 ↗</a>
+          </div>
+          <div class="modal-video-stage" id="modal-video-stage"></div>
+          <div class="modal-video-caption">
+            <strong id="modal-video-title"></strong>
+            <span id="modal-video-date"></span>
+          </div>
+          <p class="modal-video-credit">
+            👍 本影片透過 YouTube 官方播放器嵌入原創公開教學，觀看數與收益全歸原作者；歡迎點右上方「在 YouTube 開啟」幫創作者按讚訂閱！
+          </p>
+          <div id="modal-bonus-video-wrap" class="bonus-video-wrap" hidden></div>
+        </section>
+
+        
+        <section class="pack-block">
+          <div class="pack-block-head">
+            <h3>💰 免費 vs 付費比較（值不值得升級？）</h3>
+          </div>
+          <div class="pricing-grid">
+            <div class="pricing-card pricing-free">
+              <div class="pricing-tag">🆓 免費版能做什麼</div>
+              <p id="modal-free-text"></p>
+            </div>
+            <div class="pricing-card pricing-paid">
+              <div class="pricing-tag">⚡ 付費版解鎖什麼</div>
+              <p id="modal-paid-text"></p>
+            </div>
+          </div>
+          <div class="pricing-verdict">
+            <span>💡 學院實戰建議：</span>
+            <span id="modal-verdict-text"></span>
+          </div>
+        </section>
+
+        
+        <section class="pack-block">
+          <div class="pack-block-head">
+            <h3>⚡ 3 步驟快速上手（馬上照做）</h3>
+          </div>
+          <ol class="steps-list" id="modal-steps-list"></ol>
+        </section>
+
+        
+        <section class="pack-block">
+          <div class="pack-block-head">
+            <h3>📋 萬用繁體中文 Prompt 範本</h3>
+            <button type="button" class="btn-copy-prompt" id="btn-copy-prompt">
+              📋 一鍵複製 Prompt
+            </button>
+          </div>
+          <pre class="prompt-code-box"><code id="modal-prompt-code"></code></pre>
+        </section>
+
+        
+        <section class="pack-block">
+          <div class="pack-block-head">
+            <h3>🎯 真實應用案例</h3>
+          </div>
+          <div class="cases-grid" id="modal-cases-grid"></div>
+        </section>
+
+        
+        <section class="pack-block">
+          <div class="pack-block-head">
+            <h3>📝 我的本課實戰筆記</h3>
+            <span class="note-status" id="modal-note-status">自動儲存於瀏覽器本機</span>
+          </div>
+          <textarea
+            id="modal-note-textarea"
+            class="note-textarea"
+            rows="4"
+            placeholder="寫下你試用這個工具的心得、自己改寫的 Prompt、或是想用在工作上的點子…（系統會自動保存並可匯出 JSON 備份）"
+          ></textarea>
+        </section>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-nav" id="btn-modal-prev">← 上一堂課</button>
+        <span class="modal-footer-pos" id="modal-footer-pos">1 / 26</span>
+        <button type="button" class="btn-modal-nav btn-modal-nav-next" id="btn-modal-next">下一堂課 →</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="share-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="share-modal-title" hidden>
+    <div class="modal-sheet share-modal-sheet" role="document">
+      <div class="modal-header share-modal-header">
+        <div class="modal-header-top">
+          <div class="modal-badges-row">
+            <span class="modal-num-pill">📤 SHARE CARD</span>
+            <span class="modal-series-pill">1080×1080 高畫質戰績圖</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="btn-share-close" aria-label="關閉戰績卡視窗">✕</button>
+        </div>
+        <h2 class="modal-title" id="share-modal-title">我的 AI 實戰戰績卡</h2>
+        <p class="modal-summary">下載圖片發 Threads / IG 限動 / LINE，或一鍵複製專屬推薦文案邀朋友一起免費闖關！</p>
+      </div>
+
+      <div class="modal-body share-modal-body">
+        <div class="share-layout">
+          <div class="share-preview-col">
+            <div class="share-canvas-frame">
+              <canvas id="share-card-canvas" width="1080" height="1080" aria-label="個人 AI 實戰戰績卡預覽圖"></canvas>
+            </div>
+          </div>
+
+          <div class="share-controls-col">
+            <label class="share-field-label" for="input-share-nickname">✏️ 自訂顯示暱稱（選填，即時印在圖上）</label>
+            <input
+              type="text"
+              id="input-share-nickname"
+              class="share-nickname-input"
+              maxlength="14"
+              placeholder="例如：小安 / AI 實戰挑戰者"
+            />
+
+            <div class="share-action-stack">
+              <button type="button" class="btn-share-primary" id="btn-download-share-png">
+                🖼️ 下載高畫質戰績卡 (PNG)
+              </button>
+              <button type="button" class="btn-share-secondary" id="btn-copy-share-text">
+                📋 一鍵複製分享文案＋網址
+              </button>
+              <button type="button" class="btn-share-native" id="btn-native-share">
+                📤 呼叫系統分享（LINE / Threads / IG）
+              </button>
+            </div>
+
+            <div class="share-text-box">
+              <div class="share-text-label">📝 自動產生的分享文案預覽</div>
+              <pre id="share-text-preview" class="share-text-preview"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/bundle.min.js"></script>
+  <script type="module" src="./js/cloud-sync.js"></script>
+</body>
+</html>
